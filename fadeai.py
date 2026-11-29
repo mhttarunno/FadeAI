@@ -90,6 +90,13 @@ def create_app(env: str = None) -> Flask:
         except Exception as exc:
             logger.warning("Cleanup old files warning: %s", exc)
 
+    @app.after_request
+    def add_cors_headers(response):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        return response
+
     # ------------------------------------------------------------------
     # Frontend Routes
     # ------------------------------------------------------------------
