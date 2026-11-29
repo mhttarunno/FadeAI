@@ -115,52 +115,60 @@
 
             <div class="row g-3 justify-content-center">
                 <div class="col-6 col-md-3">
-                    <div class="sample-playground-card text-start p-2 rounded-4 bg-white shadow-sm border"
+                    <div class="sample-playground-card text-start bg-white shadow-sm border"
                         data-sample="/static/img/hero_right_camera.png" data-action="detect" role="button" tabindex="0">
-                        <div class="position-relative overflow-hidden rounded-3 mb-2" style="aspect-ratio: 16/10;">
+                        <div class="position-relative sample-img-wrapper mb-1" style="aspect-ratio: 16/10;">
                             <img src="{{ url_for('static', filename='img/hero_right_camera.png') }}"
                                 alt="Vintage Camera" class="w-100 h-100 object-fit-cover">
                             <span class="playground-action-chip">Smart Detection</span>
                         </div>
-                        <h6 class="fw-bold mb-1 small text-dark px-1">Vintage Camera</h6>
-                        <p class="text-secondary small mb-0 px-1 text-truncate">Auto-detect objects &amp; erase</p>
+                        <div class="px-1 pb-1">
+                            <h6 class="fw-bold mb-0 text-dark sample-card-title text-truncate">Vintage Camera</h6>
+                            <p class="text-secondary mb-0 sample-card-desc text-truncate">Auto-detect objects &amp; erase</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="sample-playground-card text-start p-2 rounded-4 bg-white shadow-sm border"
+                    <div class="sample-playground-card text-start bg-white shadow-sm border"
                         data-sample="/static/img/hero_left_workspace.png" data-action="erase" role="button"
                         tabindex="0">
-                        <div class="position-relative overflow-hidden rounded-3 mb-2" style="aspect-ratio: 16/10;">
+                        <div class="position-relative sample-img-wrapper mb-1" style="aspect-ratio: 16/10;">
                             <img src="{{ url_for('static', filename='img/hero_left_workspace.png') }}"
                                 alt="Modern Workspace" class="w-100 h-100 object-fit-cover">
                             <span class="playground-action-chip">Object Erasure</span>
                         </div>
-                        <h6 class="fw-bold mb-1 small text-dark px-1">Modern Workspace</h6>
-                        <p class="text-secondary small mb-0 px-1 text-truncate">Brush over objects to erase</p>
+                        <div class="px-1 pb-1">
+                            <h6 class="fw-bold mb-0 text-dark sample-card-title text-truncate">Modern Workspace</h6>
+                            <p class="text-secondary mb-0 sample-card-desc text-truncate">Brush over objects to erase</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="sample-playground-card text-start p-2 rounded-4 bg-white shadow-sm border"
+                    <div class="sample-playground-card text-start bg-white shadow-sm border"
                         data-sample="/static/img/hero_left_sneakers.png" data-action="bg" role="button" tabindex="0">
-                        <div class="position-relative overflow-hidden rounded-3 mb-2" style="aspect-ratio: 16/10;">
+                        <div class="position-relative sample-img-wrapper mb-1" style="aspect-ratio: 16/10;">
                             <img src="{{ url_for('static', filename='img/hero_left_sneakers.png') }}" alt="Sneakers"
                                 class="w-100 h-100 object-fit-cover">
                             <span class="playground-action-chip bg-success">Background Cutout</span>
                         </div>
-                        <h6 class="fw-bold mb-1 small text-dark px-1">Product Sneakers</h6>
-                        <p class="text-secondary small mb-0 px-1 text-truncate">Export transparent PNG</p>
+                        <div class="px-1 pb-1">
+                            <h6 class="fw-bold mb-0 text-dark sample-card-title text-truncate">Product Sneakers</h6>
+                            <p class="text-secondary mb-0 sample-card-desc text-truncate">Export transparent PNG</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="sample-playground-card text-start p-2 rounded-4 bg-white shadow-sm border"
+                    <div class="sample-playground-card text-start bg-white shadow-sm border"
                         data-sample="/static/img/hero_right_hiker.png" data-action="enhance" role="button" tabindex="0">
-                        <div class="position-relative overflow-hidden rounded-3 mb-2" style="aspect-ratio: 16/10;">
+                        <div class="position-relative sample-img-wrapper mb-1" style="aspect-ratio: 16/10;">
                             <img src="{{ url_for('static', filename='img/hero_right_hiker.png') }}" alt="Mountain Hiker"
                                 class="w-100 h-100 object-fit-cover">
                             <span class="playground-action-chip bg-warning text-dark">2x Enhancement</span>
                         </div>
-                        <h6 class="fw-bold mb-1 small text-dark px-1">Mountain Trail</h6>
-                        <p class="text-secondary small mb-0 px-1 text-truncate">Sharpen &amp; upscale quality</p>
+                        <div class="px-1 pb-1">
+                            <h6 class="fw-bold mb-0 text-dark sample-card-title text-truncate">Mountain Trail</h6>
+                            <p class="text-secondary mb-0 sample-card-desc text-truncate">Sharpen &amp; upscale quality</p>
+                        </div>
                     </div>
                 </div>
             </div>

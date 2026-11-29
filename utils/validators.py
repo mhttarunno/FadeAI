@@ -26,13 +26,22 @@ def allowed_file(filename: str, allowed_extensions: set) -> bool:
 
 
 def validate_image_file(
-    file_storage: FileStorage, allowed_extensions: set, max_bytes: int
+    file_storage: FileStorage,
+    allowed_extensions: set,
+    max_bytes: Optional[int] = None,
+    max_size_mb: Optional[float] = None,
+    **kwargs,
 ) -> None:
     """
     Validate an uploaded image file for extension, real content type, and size.
 
     Raises ValidationError with a user-friendly message on failure.
     """
+    if max_bytes is None:
+        if max_size_mb is not None:
+            max_bytes = int(max_size_mb * 1024 * 1024)
+        else:
+            max_bytes = 15 * 1024 * 1024
     if file_storage is None or file_storage.filename == "":
         raise ValidationError("No file was selected for upload.")
 
@@ -48,8 +57,10 @@ def validate_image_file(
         file_storage.stream.seek(0)
         with Image.open(io.BytesIO(raw)) as img:
             img.verify()
-        if Image.open(io.BytesIO(raw)).format.lower() not in {"png", "jpeg", "webp"}:
-            raise ValidationError("The uploaded file is not a valid image.")
+        with Image.open(io.BytesIO(raw)) as img:
+            fmt = (img.format or "").lower()
+            if fmt not in {"png", "jpeg", "webp"}:
+                raise ValidationError("The uploaded file is not a valid image.")
     except (UnidentifiedImageError, OSError) as exc:
         raise ValidationError("The uploaded file is not a valid image.") from exc
 

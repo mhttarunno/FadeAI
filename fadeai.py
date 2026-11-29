@@ -84,8 +84,9 @@ def create_app(env: str = None) -> Flask:
     @app.before_request
     def before_request():
         try:
-            cleanup_old_files(app.config["UPLOAD_FOLDER"], max_age_hours=24)
-            cleanup_old_files(app.config["RESULT_FOLDER"], max_age_hours=24)
+            retention_minutes = app.config.get("FILE_RETENTION_MINUTES", 60)
+            cleanup_old_files(app.config["UPLOAD_FOLDER"], retention_minutes=retention_minutes)
+            cleanup_old_files(app.config["RESULT_FOLDER"], retention_minutes=retention_minutes)
         except Exception as exc:
             logger.warning("Cleanup old files warning: %s", exc)
 
@@ -120,8 +121,8 @@ def create_app(env: str = None) -> Flask:
 
         try:
             allowed = app.config.get("ALLOWED_EXTENSIONS", {"jpg", "jpeg", "png", "webp"})
-            max_mb = app.config.get("MAX_CONTENT_LENGTH", 16 * 1024 * 1024) / (1024 * 1024)
-            validate_image_file(file, allowed, max_size_mb=max_mb)
+            max_bytes = app.config.get("MAX_CONTENT_LENGTH", 15 * 1024 * 1024)
+            validate_image_file(file, allowed, max_bytes=max_bytes)
 
             dest_folder = Path(app.config["UPLOAD_FOLDER"])
             saved_path = save_upload(file, dest_folder)
@@ -162,11 +163,9 @@ def create_app(env: str = None) -> Flask:
             mask_bytes = decode_base64_mask(mask_data_url)
             validate_mask_bytes(mask_bytes)
 
-            results_dir = Path(app.config["RESULT_FOLDER"]).resolve()
             result_path, result_filename = inpainting_service.remove_object(
-                image_path=resolved_path,
+                source_image_path=resolved_path,
                 mask_bytes=mask_bytes,
-                result_folder=results_dir,
             )
 
             elapsed = round(time.time() - start_time, 2)
@@ -204,10 +203,15 @@ def create_app(env: str = None) -> Flask:
             if not resolved:
                 return jsonify({"success": False, "error": "Image not found."}), 404
 
+            device = app.config.get("DEVICE", "cpu")
+            if device == "auto":
+                import torch
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
             objects = detect_objects(
                 image_path=resolved,
-                confidence_threshold=0.35,
-                max_dimension=app.config.get("MAX_IMAGE_DIMENSION", 2048),
+                score_threshold=0.35,
+                device=device,
             )
 
             elapsed = round(time.time() - start_time, 2)
